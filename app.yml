@@ -1,0 +1,22 @@
+---
+- name: Deploy the payments app config
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Create the config folder
+      ansible.builtin.file:
+        path: /etc/payments
+        state: directory
+        owner: root
+        group: root
+        mode: "0750"
+
+    - name: Deploy the app config
+      ansible.builtin.template:
+        src: templates/payments.ini.j2
+        dest: /etc/payments/payments.ini
+        owner: root
+        group: root
+        mode: "0600"
+      diff: false
